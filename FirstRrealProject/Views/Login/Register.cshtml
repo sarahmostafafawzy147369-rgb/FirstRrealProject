@@ -1,0 +1,71 @@
+﻿@model FirstRrealProject.Models.User
+
+@{
+    ViewData["Title"] = "تسجيل مستخدم جديد";
+}
+
+<div class="container mt-5 w-50">
+    <div class="card shadow p-4 rounded-4">
+        <h2 class="text-center text-primary mb-4">📝 تسجيل مستخدم جديد</h2>
+
+        <!-- فورم التسجيل -->
+        <form asp-action="Register" method="post">
+            <!-- Name -->
+            <div class="mb-3">
+                <label asp-for="Name" name="form-label fw-bold"> User Name</label>
+                <input asp-for="Name" class="form-control" placeholder="Enter Your Name" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <!-- Password -->
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label fw-bold">  User Password</label>
+                <input asp-for="Password" class="form-control" placeholder="اكتب كلمة المرور" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <!-- Gender -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">الجنس</label><br />
+
+                <div class="form-check form-check-inline">
+                    <input id="Gender_F" name="_Gender" class="form-check-input" type="radio" value="Famle" />
+                    <label for="Gender_F" class="form-check-label">أنثى</label>
+                </div>
+
+                <div class="form-check form-check-inline">
+                    <input id="Gender_M" asp-for="_Gender" class="form-check-input" type="radio" value="Male" />
+                    <label for="Gender_M" class="form-check-label">ذكر</label>
+                </div>
+                <span asp-validation-for="_Gender" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">تسجيل</button>
+        </form>
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger mt-3 text-center">@ViewBag.Error</div>
+        }
+
+        @if (ViewBag.Message != null)
+        {
+            <div class="alert alert-success mt-3 text-center">@ViewBag.Message</div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        $(document).ready(function() {
+            // نمنع ظهور Validation قبل Submit
+            $("form").removeData("validator");
+            $("form").removeData("unobtrusiveValidation");
+
+            $("form").on("submit", function() {
+                // بعد الضغط على Submit، نفعل Validation
+                $.validator.unobtrusive.parse("form");
+            });
+        });
+    </script>
+}

@@ -1,0 +1,43 @@
+﻿@model FirstRrealProject.Models.User
+
+ <div  class="container">
+     <div class="card p-4">
+         <h2 class="text-center"> Login </h2>
+        <form asp-action="Longin" method="post">
+            <div class="mb-4">
+                <input asp-for="Name" type="text" class="form-control" placeholder="Enter your name" />
+                <label asp-for="Name" class="form-label"> User Name</label>
+                <span asp-validation-for="Name" class="text-danger" ></span>
+            </div>
+            <div class="mb-4">
+                <label asp-for="Password" class="form-label"> User Password</label>
+                <input  asp-for="Password" type="password"  class="form-control" placeholder="Enter your Passwoed" />
+                <span asp-validation-for="Password" class="text-danger" ></span>
+            </div>
+            <div>
+                <button  type="submit" class="btn btn w-100">Login</button>
+            </div>
+         </form>
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger text-center">@TempData["Error"]</div>
+        }
+
+     </div>
+ </div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        $(document).ready(function() {
+            // نمنع ظهور Validation قبل Submit
+            $("form").removeData("validator");
+            $("form").removeData("unobtrusiveValidation");
+
+            $("form").on("submit", function() {
+                // بعد الضغط على Submit، نفعل Validation
+                $.validator.unobtrusive.parse("form");
+            });
+        });
+    </script>
+}

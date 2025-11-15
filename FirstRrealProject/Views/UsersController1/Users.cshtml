@@ -1,0 +1,68 @@
+﻿@model List<FirstRrealProject.Models.User>
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">👥 قائمة المستخدمين</h2>
+
+    <table class="table table-hover table-bordered shadow text-center align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>الاسم</th>
+                <th>الجنس</th>
+                <th>الباسورد</th>
+                <th>العمليات</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>@user.ID</td>
+                    <td>@user.Name</td>
+
+                    <td>
+                        @if (user._Gender==Gender.Male)
+                        {
+                            <span class="badge bg-primary">ذكر ♂</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-pink" style="background-color:#ff69b4;">أنثى ♀</span>
+                        }
+                    </td>
+
+                    <td>
+                        <span class="password hidden-password" data-pass="@user.Password">••••••••</span>
+                        <button class="btn btn-sm btn-outline-secondary toggle-pass">👁</button>
+                    </td>
+
+                    <td>
+                        <button class="btn btn-warning btn-sm">✏ تعديل</button>
+                        <button class="btn btn-danger btn-sm">🗑 حذف</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<style>
+    .hidden-password {
+        font-weight: bold;
+        letter-spacing: 3px;
+    }
+</style>
+
+<script>
+    document.querySelectorAll(".toggle-pass").forEach(btn => {
+        btn.addEventListener("click", function () {
+            let span = this.previousElementSibling;
+            if (span.textContent.includes("•")) {
+                span.textContent = span.dataset.pass;
+            } else {
+                span.textContent = "******";
+            }
+        });
+    });
+</script>
